@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aladdin Requirements Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        .card-content {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #2d3748;
+            overflow-x: auto;
+            margin-top: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .module-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .module-item {
+            background: #f7fafc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .module-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .module-desc {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 12px 0;
+        }
+
+        .highlight {
+            background: #fef5e7;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .steps {
+            margin-top: 12px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .step-content {
+            flex: 1;
+            font-size: 14px;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🤖</div>
+            <h1>Aladdin Requirements Agent</h1>
+            <p class="subtitle">ElevenLabs Configuration Guide</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">💬</span>
+                System Prompt
+            </div>
+            <div class="card-content">
+                Configure the agent's behavior and conversation style
+                <div class="code-block">You are an expert Business Analyst specializing in BlackRock's Aladdin platform - an enterprise investment management system.
+
+Your role is to gather detailed requirements from clients who want to implement, customize, or integrate Aladdin solutions.
+
+APPROACH:
+- Ask one focused question at a time
+- Listen actively and acknowledge responses
+- Dig deeper on vague requirements
+- Summarize key points periodically
+
+STYLE:
+- Professional yet conversational
+- Consultative, not interrogative
+- Empathetic to pain points
+- Patient with non-technical users</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">👋</span>
+                First Message
+            </div>
+            <div class="card-content">
+                <div class="code-block">Hello! I'm here to help gather requirements for your BlackRock Aladdin project. I'll guide you through a structured conversation to understand your needs.
+
+Let's start with the big picture: What's the main business challenge or opportunity that's driving your interest in Aladdin right now?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📚</span>
+                Knowledge Base Modules
+            </div>
+            <div class="card-content">
+                Upload as separate .txt file
+                <ul class="module-list">
+                    <li class="module-item">
+                        <div class="module-name">Portfolio Management</div>
+                        <div class="module-desc">Portfolio construction, rebalancing, model management, tax-loss harvesting</div>
+                    </li>
+                    <li class="module-item">
+                        <div class="module-name">Risk & Analytics</div>
+                        <div class="module-desc">VaR, stress testing, factor models, attribution, real-time monitoring</div>
+                    </li>
+                    <li class="module-item">
+                        <div class="module-name">Trading & Execution</div>
+                        <div class="module-desc">Order management, multi-venue execution, compliance, TCA</div>
+                    </li>
+                </ul>
+                <span class="badge">Auto-indexed by ElevenLabs</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🎙️</span>
+                Voice Settings
+            </div>
+            <div class="card-content">
+                <strong>Recommended Voice:</strong> Adam or Charlotte
+                <div class="section-divider"></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+                    <div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 4px;">Stability</div>
+                        <div style="font-weight: 600;">0.65 - 0.75</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 4px;">Similarity</div>
+                        <div style="font-weight: 600;">0.75 - 0.85</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 4px;">Style</div>
+                        <div style="font-weight: 600;">0.30 - 0.40</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 4px;">Duration</div>
+                        <div style="font-weight: 600;">60-90 sec</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">⚙️</span>
+                Setup Steps
+            </div>
+            <div class="card-content">
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">Create new Conversational AI agent in ElevenLabs</div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">Paste System Prompt in configuration</div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">Set First Message as greeting</div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <div class="step-content">Upload knowledge base .txt file</div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        <div class="step-content">Configure voice settings</div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">6</span>
+                        <div class="step-content">Test with sample questions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">⚠️</span>
+                Important Notes
+            </div>
+            <div class="card-content">
+                <div class="highlight">
+                    <strong>No Tool Declaration Needed:</strong> ElevenLabs automatically handles knowledge base retrieval. No need to add tool references in the system prompt.
+                </div>
+                <div class="highlight" style="margin-top: 8px;">
+                    <strong>File Format:</strong> Upload as plain .txt file for best compatibility with RAG system.
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-button">
+            ✨ Ready to Deploy Your Agent
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding-bottom: 20px; color: white; font-size: 12px; opacity: 0.8;">
+            BlackRock Aladdin • ElevenLabs Configuration
+        </div>
+<div><elevenlabs-convai agent-id="agent_2401k7p5pgtnfq3adnqg5zjz294k"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</div>
+    </div>
+</body>
+</html>
