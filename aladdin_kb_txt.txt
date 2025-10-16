@@ -1,0 +1,222 @@
+ALADDIN KNOWLEDGE BASE - CORE MODULES
+
+================================================================================
+MODULE 1: PORTFOLIO MANAGEMENT
+================================================================================
+
+Overview
+--------
+Aladdin Portfolio Management provides end-to-end portfolio construction, monitoring, and rebalancing capabilities for investment teams.
+
+Key Capabilities
+----------------
+- Portfolio Construction: Model portfolios, sleeves, composites, tax lot accounting
+- Order Generation: Rules-based rebalancing, tax-loss harvesting, compliance-aware order creation
+- What-If Analysis: Pre-trade analytics, scenario testing, constraint validation
+- Multi-Asset Support: Equities, fixed income, derivatives, alternatives, multi-currency
+- Customization: Client-specific restrictions, investment guidelines, custom constraints
+
+Common Use Cases
+----------------
+- Automated rebalancing for separately managed accounts (SMAs)
+- Model portfolio management for wealth advisors
+- Tax-efficient transitions and portfolio overlays
+- ESG and thematic portfolio construction
+- Multi-strategy portfolio aggregation
+
+Integration Points
+------------------
+- Trading systems (for order routing)
+- Custodian data feeds (holdings, cash, corporate actions)
+- Market data (prices, fundamentals, ESG scores)
+- Client onboarding systems (guidelines, restrictions)
+- Performance and reporting systems
+
+Key Requirements to Gather
+---------------------------
+1. Portfolio Structure: How many portfolios? Household vs individual? Sleeves?
+2. Rebalancing Logic: Threshold-based? Calendar-based? Event-driven?
+3. Constraints: Client restrictions, regulatory limits, risk budgets
+4. Tax Considerations: Tax-lot accounting method? Tax-loss harvesting rules?
+5. Asset Classes: Which asset types? Derivatives? Alternatives?
+6. User Roles: Who manages models? Who approves rebalances? Who trades?
+
+Technical Considerations
+------------------------
+- Data frequency requirements (real-time vs end-of-day)
+- Portfolio hierarchy and aggregation rules
+- Custom calculation requirements
+- Bulk processing capabilities for scale
+
+
+================================================================================
+MODULE 2: RISK & ANALYTICS
+================================================================================
+
+Overview
+--------
+Aladdin Risk provides sophisticated risk analytics, scenario analysis, and stress testing across all asset classes with real-time monitoring capabilities.
+
+Key Capabilities
+----------------
+- Risk Metrics: VaR, CVaR, tracking error, factor exposures, duration, convexity
+- Factor Models: Multi-factor risk models (equity, fixed income, multi-asset)
+- Stress Testing: Historical scenarios, hypothetical scenarios, custom shocks
+- Attribution: Performance attribution, risk attribution
+- Real-Time Monitoring: Intraday risk, limit monitoring, breach alerts
+- Regulatory Reporting: UCITS, Solvency II, Basel III compliance
+
+Common Use Cases
+----------------
+- Pre-trade and post-trade risk analysis
+- Portfolio risk limits and monitoring
+- Manager oversight and risk aggregation
+- Regulatory risk reporting
+- Counterparty and collateral risk management
+- Climate risk and ESG risk analytics
+
+Integration Points
+------------------
+- Position systems (holdings, exposures)
+- Market data (prices, volatilities, correlations)
+- Reference data (security master, issuer data)
+- Collateral management systems
+- Regulatory reporting platforms
+- Trading systems (pre-trade risk checks)
+
+Key Requirements to Gather
+---------------------------
+1. Risk Framework: What risk metrics are most important? Internal limits?
+2. Frequency: Real-time monitoring or daily batch? Alert requirements?
+3. Aggregation: Entity-level, strategy-level, or firm-wide risk views?
+4. Scenarios: Standard stress tests or custom scenarios needed?
+5. Regulatory: Which regulatory frameworks apply? Reporting deadlines?
+6. Attribution: Performance attribution frequency and methodology?
+7. Factor Models: Standard Aladdin models or custom factor models?
+
+Technical Considerations
+------------------------
+- Calculation infrastructure (on-premise vs cloud)
+- Data latency requirements
+- Custom risk model development needs
+- API access for third-party tools
+- Historical data retention requirements
+
+
+================================================================================
+MODULE 3: TRADING & EXECUTION MANAGEMENT
+================================================================================
+
+Overview
+--------
+Aladdin Trading provides order management, execution management, and trading workflow capabilities with multi-asset class support and compliance integration.
+
+Key Capabilities
+----------------
+- Order Management: Order creation, routing, allocation, matching
+- Execution Management: Multi-venue execution, algorithmic trading, TCA
+- Compliance: Pre-trade compliance, restricted lists, wash sale prevention
+- Multi-Asset Trading: Equities, fixed income, FX, derivatives
+- Trade Lifecycle: Order to allocation to settlement tracking
+- Liquidity Management: Cash management, funding projections, collateral optimization
+
+Common Use Cases
+----------------
+- Centralized trading desk operations
+- Multi-PM order aggregation and netting
+- Compliance overlay on trading activity
+- Best execution analysis and reporting
+- Transition management
+- Direct market access and algorithmic execution
+
+Integration Points
+------------------
+- Portfolio management (order generation)
+- Execution venues (exchanges, ECNs, broker desks)
+- Custodians (settlement, funding)
+- Market data (real-time prices, depth of book)
+- Compliance systems (restricted lists, surveillance)
+- TCA providers (execution quality analysis)
+
+Key Requirements to Gather
+---------------------------
+1. Trading Model: Centralized desk? Distributed PMs? Outsourced?
+2. Asset Classes: Which instruments? Exchange-traded vs OTC?
+3. Order Types: Market, limit, algorithmic, program trading?
+4. Routing: Direct market access? Broker relationships?
+5. Compliance: Pre-trade checks required? Restricted list management?
+6. Allocation: Average price? Pro-rata? Custom allocation rules?
+7. Workflow: Approval workflows? Four-eyes principle? Maker-checker?
+8. Reporting: Real-time P&L? TCA requirements? Regulatory reporting?
+
+Technical Considerations
+------------------------
+- Latency requirements (milliseconds for HFT vs seconds for traditional)
+- FIX protocol connectivity requirements
+- Order routing rules and logic
+- Disaster recovery for trading systems
+- Audit trail and record retention
+
+
+================================================================================
+CROSS-MODULE INTEGRATION PATTERNS
+================================================================================
+
+Common Integration Scenarios
+-----------------------------
+1. Portfolio to Trading: Rebalance orders flow from PM to Trading
+2. Trading to Risk: Real-time positions update risk calculations
+3. Risk to Portfolio: Risk constraints prevent order generation
+4. All Modules to Operations: Reconciliation and exception management
+
+Data Dependencies
+-----------------
+- Security Master: Central reference data for all modules
+- Pricing: Market data feeds all calculations
+- Positions: Single source of truth for holdings
+- Cash: Funding and settlement coordination
+
+Key Integration Questions
+-------------------------
+- Which modules need real-time data sync vs batch?
+- How do workflows span multiple modules?
+- What happens when data is missing or delayed?
+- How are exceptions handled across systems?
+
+
+================================================================================
+REQUIREMENT GATHERING CHECKLIST
+================================================================================
+
+When discussing any module, ensure you cover:
+
+Functional Requirements
+-----------------------
+- User personas and access levels
+- Key workflows and use cases
+- Data inputs and outputs
+- Business rules and logic
+- Exception handling
+- Reporting and analytics needs
+
+Technical Requirements
+----------------------
+- Integration architecture (APIs, files, database)
+- Data volumes and performance needs
+- Security and access control
+- Disaster recovery and business continuity
+- Environment strategy (dev, test, prod)
+
+Operational Requirements
+------------------------
+- SLAs and uptime requirements
+- Support model and escalation
+- Training and change management
+- Ongoing maintenance and enhancements
+
+Success Criteria
+----------------
+- Key metrics and KPIs
+- Timeline and milestones
+- Budget and resource constraints
+- Acceptance criteria
